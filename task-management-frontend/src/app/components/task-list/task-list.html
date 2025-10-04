@@ -1,0 +1,58 @@
+<div class="task-list-container">
+  <div class="task-header">
+    <h2>My Tasks</h2>
+    <button (click)="openForm()" class="btn-add">+ New Task</button>
+  </div>
+
+  <div class="filters">
+    <button 
+      (click)="setFilter('all')" 
+      [class.active]="filter === 'all'"
+    >All</button>
+    <button 
+      (click)="setFilter('active')" 
+      [class.active]="filter === 'active'"
+    >Active</button>
+    <button 
+      (click)="setFilter('completed')" 
+      [class.active]="filter === 'completed'"
+    >Completed</button>
+  </div>
+
+  <div class="tasks">
+    <div *ngFor="let task of filteredTasks" class="task-item">
+      <input 
+        type="checkbox" 
+        [checked]="task.completed"
+        (change)="toggleTask(task)"
+      />
+      <div class="task-content">
+        <h3 [class.completed]="task.completed">{{ task.title }}</h3>
+        <p *ngIf="task.description">{{ task.description }}</p>
+        <div class="task-meta">
+          <span class="priority" [class]="'priority-' + task.priority">
+            {{ task.priority }}
+          </span>
+          <span *ngIf="task.dueDate" class="due-date">
+            Due: {{ task.dueDate | date:'short' }}
+          </span>
+        </div>
+      </div>
+      <div class="task-actions">
+        <button (click)="openForm(task)" class="btn-edit">Edit</button>
+        <button (click)="deleteTask(task.id)" class="btn-delete">Delete</button>
+      </div>
+    </div>
+
+    <p *ngIf="filteredTasks.length === 0" class="empty-message">
+      No tasks to display
+    </p>
+  </div>
+
+  <app-task-form 
+    *ngIf="showForm"
+    [task]="editTask"
+    (close)="closeForm()"
+    (saved)="onTaskSaved()"
+  ></app-task-form>
+</div>

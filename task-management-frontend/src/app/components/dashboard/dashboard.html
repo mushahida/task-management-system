@@ -1,0 +1,13 @@
+<div class="dashboard">
+    <header class="dashboard-header">
+        <h1> Task Management Dashboard </h1>
+        <div class="user-info">
+           <span> Welcome, {{user?.name}}!</span>
+        <button (click)="logout()" class="btn-logout"> Logout </button>
+        </div>
+    </header>
+
+    <div class="dashboard-content">
+        <app-task-list></app-task-list>
+        </div>
+</div>
